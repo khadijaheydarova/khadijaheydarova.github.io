@@ -504,7 +504,7 @@ var DICTS={
     ph:"abi-həyat, könül, ənəlhəq…",
     vols:[
       {n:1,file:"data/nesimi-1.json",letters:"A–Ğ",pages:557,year:2025,roman:"I",cover:"img/nesimi-1.jpg"},
-      {n:2,file:"data/nesimi-2.json",letters:"H–M",pages:558,year:2026,roman:"II",cover:"img/nesimi-2.jpg"},
+      {n:2,doi:"10.5281/zenodo.24869171",file:"data/nesimi-2.json",letters:"H–M",pages:558,year:2026,roman:"II",cover:"img/nesimi-2.jpg"},
       {n:3,file:"data/nesimi-3.json",letters:"N–Z",pages:608,year:2026,roman:"III",cover:"img/nesimi-3.jpg"}]},
   o:{title:"Nəsiminin dilində işlənən onomastik vahidlərin izahlı lüğəti",sub:"dini-təsəvvüfi və poetik onomastikon",kind:"Lüğət",
     about:"Nəsiminin anadilli şeirlərində işlənən xüsusi adlar mövzular üzrə: mifonimlər, antroponimlər, toponimlər, ktematonimlər və periferik onimlər.",
@@ -979,7 +979,7 @@ var FIXT=L("«I və II cildlərdə olan səhvlərə düzəlişlər»","«Correct
 function cite(e,p){
   var v=DICTS[e.dk].vols[e.vol-1];
   if(e.fix) return '<p class="cite">'+L("Mənbə: ","Source: ")+''+DICTS[e.dk].cite(DICTS[e.dk].vols[2])+', '+pgs(e.fix)+' ('+FIXT+'). '+L("Maddə: ","Entry: ")+''+esc(sup(e.h))+'.</p>';
-  return '<p class="cite">'+L("Mənbə: ","Source: ")+''+DICTS[e.dk].cite(v,e)+(p?', '+pgs(p):'')+'. '+L("Maddə: ","Entry: ")+''+esc(sup(e.h))+'.'+(DICTS[e.dk].copy?' '+TRC(DICTS[e.dk].copy):'')+'</p>';
+  return '<p class="cite">'+L("Mənbə: ","Source: ")+''+DICTS[e.dk].cite(v,e)+(p?', '+pgs(p):'')+'. '+L("Maddə: ","Entry: ")+''+esc(sup(e.h))+'.'+(v&&v.doi?' DOI: <a href="https://doi.org/'+v.doi+'" target="_blank" rel="noopener">'+v.doi+'</a>.':'')+(DICTS[e.dk].copy?' '+TRC(DICTS[e.dk].copy):'')+'</p>';
 }
 function srcbar(dk,e,p){var w=where(dk,e.vol,p);return '<p class="srcbar"><span class="srcdot"></span><span>'+L("Mənbə: ","Source: ")+'<b>'+DICTS[dk].title+'</b>'+(LANG!=="az"?' <i style="font-weight:400">('+DF(dk,"title")+')</i>':'')+(w?' · '+w:'')+'</span></p>'+(LANG!=="az"?'<p class="trhint" lang="'+LANG+'">'+T('The entry is in Azerbaijani. To read it in English, use your browser’s translation: right-click the page and choose “Translate to English”.')+'</p>':'')}
 function alsoBox(dk,e,art){
