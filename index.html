@@ -3,17 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="canonical" href="https://khadijaheydarova.github.io/">
-<meta property="og:url" content="https://khadijaheydarova.github.io/">
+<link rel="canonical" href="https://sozuntarixi.az/">
+<meta property="og:url" content="https://sozuntarixi.az/">
 <meta property="og:site_name" content="Sözün tarixi">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://khadijaheydarova.github.io/og-image.jpg">
+<meta property="og:image" content="https://sozuntarixi.az/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Sözün tarixi – Xədicə Heydərovanın lüğətləri və monoqrafiyaları">
 <meta property="og:locale" content="az_AZ">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://khadijaheydarova.github.io/og-image.jpg">
+<meta name="twitter:image" content="https://sozuntarixi.az/og-image.jpg">
 <style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:inherit}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Sözün tarixi · Xədicə Heydərova (Khadija Heydarova)</title>
 <meta name="description" content="Khadija Heydarova (Xədicə Heydərova, Хадиджа Гейдарова) – dictionaries and monographs: Nasimi dictionary, onomastic dictionary of Nasimi, dictionary of Heydar Aliyev's political language, lexicography. AMEA Nəsimi adına Dilçilik İnstitutu, Baku.">
@@ -21,7 +21,7 @@
 <meta name="keywords" content="Khadija Heydarova, Khadija Haydarova, Xədicə Heydərova, Хадиджа Гейдарова, Nasimi dictionary, Nəsimi lüğəti, lexicography, Azerbaijani historical lexicography">
 <meta property="og:title" content="Sözün tarixi · Xədicə Heydərova (Khadija Heydarova)">
 <meta property="og:description" content="6 lüğət, 17 minə yaxın söz bir axtarışda: Nəsiminin izahlı-ensiklopedik lüğəti (3 cild), Türk mənşəli arxaizmlər lüğəti (3 cild), Cabbarlı lüğəti, onomastik lüğət, Heydər Əliyevin siyasi dilinin lüğəti və monoqrafiyalar. Pulsuz, qeydiyyatsız.">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sözün tarixi","alternateName":["Sözün Tarixi","Söz tarixi","Sozun tarixi"],"url":"https://khadijaheydarova.github.io/","inLanguage":"az","publisher":{"@type":"Person","name":"Xədicə Heydərova"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Sözün tarixi","alternateName":["Sözün Tarixi","Söz tarixi","Sozun tarixi"],"url":"https://sozuntarixi.az/","inLanguage":"az","publisher":{"@type":"Person","name":"Xədicə Heydərova"}}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Xədicə Heydərova","alternateName":["Khadija Heydarova","Khadija Haydarova","Хадиджа Гейдарова"],"jobTitle":"Head of the Department of the History of the Azerbaijani Language","affiliation":{"@type":"Organization","name":"Institute of Linguistics named after Nasimi, Azerbaijan National Academy of Sciences (AMEA Nəsimi adına Dilçilik İnstitutu)"},"knowsAbout":["Lexicography","History of the Azerbaijani language","Imadaddin Nasimi"]}</script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -736,7 +736,7 @@ document.addEventListener("copy",function(ev){
     else if(c&&sel.anchorNode&&ent.contains(sel.anchorNode)) src=c.textContent.replace(/\s+/g," ").trim();
     else if(mm){var mo=MONO.filter(function(x){return x.id===mm[1]})[0]; if(mo) src=L("Mənbə: ","Source: ")+(mo.author||"Xədicə Heydərova")+". "+mo.title+". "+String(mo.pub).replace(/<[^>]+>/g,"")+L(" © Bütün hüquqlar qorunur."," © All rights reserved.")}
     if(!src) src=L("Mənbə: «Sözün tarixi» – Xədicə Heydərovanın lüğətləri və monoqrafiyaları.","Source: «Sözün tarixi» – dictionaries and monographs by Khadija Heydarova.");
-    var url="https://khadijaheydarova.github.io/"+(h&&!/^axtar/.test(h)?"#"+h:"");
+    var url="https://sozuntarixi.az/"+(h&&!/^axtar/.test(h)?"#"+h:"");
     ev.clipboardData.setData("text/plain",s.replace(/\s+$/,"")+"\n\n"+src+"\n"+url);
     ev.preventDefault();
   }catch(e){}
@@ -907,7 +907,7 @@ function getDict(dk,cb){
   if(D[dk])return cb(D[dk]);
   if(!loading[dk]) loading[dk]=Promise.all(DICTS[dk].vols.map(function(v){return volP(dk,v.n)}))
     .then(function(ds){ var all={items:[],vols:{}}; ds.forEach(function(d,i){all.vols[i+1]=d; all.items=all.items.concat(d.items)}); D[dk]=all; return all; });
-  loading[dk].then(cb).catch(function(){loading[dk]=null;var r=document.getElementById("entry");if(r)r.innerHTML='<p class="empty">'+L("Lüğət faylı açılmadı. Səhifəni yeniləyin və ya saytı tam ekranda açın:","The dictionary file could not be loaded. Reload the page or open the site in full:")+' <a href="https://khadijaheydarova.github.io/" target="_blank" rel="noopener">khadijaheydarova.github.io</a></p>'});
+  loading[dk].then(cb).catch(function(){loading[dk]=null;var r=document.getElementById("entry");if(r)r.innerHTML='<p class="empty">'+L("Lüğət faylı açılmadı. Səhifəni yeniləyin və ya saytı tam ekranda açın:","The dictionary file could not be loaded. Reload the page or open the site in full:")+' <a href="https://sozuntarixi.az/" target="_blank" rel="noopener">sozuntarixi.az</a></p>'});
 }
 
 /* ---------- search view ---------- */
