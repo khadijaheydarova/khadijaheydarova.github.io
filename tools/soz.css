@@ -1,0 +1,38 @@
+:root{--bg:#F3F4F1;--surface:#fff;--ink:#1B2430;--muted:#5B6573;--line:#D9DDE2;--gold:#A87B1E;--hero:#102B4A;--leaf:#D4AF5A;--cream:#F5EFE2;--dc:#1F4C7A}
+@media (prefers-color-scheme:dark){:root{--bg:#0F141B;--surface:#161D27;--ink:#E7E9EC;--muted:#A3ACB8;--line:#2C3542;--gold:#D9AE55}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Alegreya Sans","Segoe UI",Roboto,Arial,sans-serif}
+a{color:#1F4C7A}
+@media (prefers-color-scheme:dark){a{color:#9EC0E6}}
+header.top{background:linear-gradient(160deg,var(--hero),#0A1E36);color:var(--cream)}
+header.top .in,footer.foot .in{max-width:900px;margin:0 auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header.top a{color:var(--cream);text-decoration:none}
+.brand{font:700 24px/1 Alegreya,Georgia,serif}.brand i{color:var(--leaf);font-weight:500}
+header.top nav a{margin-left:16px;font-size:15px;opacity:.9}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}
+.crumb{font-size:14px;color:var(--muted);margin:0 0 10px}.crumb a{color:var(--muted)}
+h1{font:700 clamp(28px,4.4vw,42px)/1.15 Alegreya,Georgia,serif;color:var(--hero);margin:4px 0 10px;overflow-wrap:anywhere}
+@media (prefers-color-scheme:dark){h1{color:var(--cream)}}
+.lead{color:var(--muted);margin:0 0 18px}
+.entry{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--dc);border-radius:12px;padding:16px 20px;margin:0 0 18px}
+.srcbar{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:15px;line-height:1.35}
+.srcbar b{color:var(--dc)}
+@media (prefers-color-scheme:dark){.srcbar b{filter:brightness(1.8)}}
+.srcdot{flex:none;width:10px;height:10px;border-radius:50%;background:var(--dc)}
+.body{overflow-wrap:anywhere}
+.body p{margin:.5em 0}
+.body [dir=rtl]{font-family:"Amiri","Traditional Arabic","Times New Roman",serif;font-size:1.12em}
+.ex{display:block;margin:8px 0 0 16px;padding-left:12px;border-left:2px solid var(--line)}
+.src{color:var(--muted);font-style:italic;font-size:.93em}
+.poem{padding-left:24px;line-height:1.75}
+.body p.fnote{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin-top:14px}
+.cite{font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:8px;margin:12px 0 0}
+.acts{margin:10px 0 0}
+.btn{display:inline-block;padding:7px 16px;border-radius:999px;background:var(--dc);color:#fff!important;text-decoration:none;font-weight:700;font-size:15px}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:24px;padding-top:14px;border-top:1px solid var(--line);font-size:15px}
+.letters{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 18px}
+.letters a{display:inline-block;min-width:38px;text-align:center;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);text-decoration:none;font-weight:700}
+.words{list-style:none;padding:0;margin:0;columns:220px;column-gap:24px}
+.words li{break-inside:avoid;padding:2px 0}
+.dicts{color:var(--muted);font-size:15px}
+footer.foot{border-top:1px solid var(--line);color:var(--muted);font-size:14px}
