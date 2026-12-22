@@ -161,6 +161,17 @@ function whereOf(it) {
 }
 const LETTER_NAMES = {}; ALPHA.forEach((c) => (LETTER_NAMES[c] = c === "i" ? "İ" : c === "ı" ? "I" : c.toUpperCase()));
 
+/* Axtarış sistemləri üçün müəllif məlumatı (JSON-LD). Burada göstərilməyən lüğətlərin müəllifi X.Heydərovadır. */
+const LD_XH = { "@type": "Person", "name": "Xədicə Heydərova", "alternateName": "Khadija Heydarova", "url": SITE + "/" };
+const LD_INST = { "@type": "Organization", "name": "AMEA Nəsimi adına Dilçilik İnstitutu" };
+const LD_WHO = {
+  // Cabbarlı lüğəti: X.Heydərova məsul redaktordur, contributor – tərtibçilər
+  c: {
+    "editor": LD_XH,
+    "contributor": ["İsmayıl Məmmədli", "Aydın Ələkbərli", "Nəriman Seyidəliyev", "Bəhruz Abdullayev", "Nigar Ağayeva"].map((n) => ({ "@type": "Person", "name": n })),
+    "copyrightHolder": LD_INST
+  }
+};
 /* ---------- 5. söz səhifələri ---------- */
 const SOZ = path.join(OUT, "soz");
 fs.mkdirSync(SOZ, { recursive: true });
@@ -190,7 +201,7 @@ list.forEach((g, i) => {
     "@context": "https://schema.org",
     "@graph": [
       { "@type": "DefinedTerm", "name": g.disp, "description": desc, "url": url, "inLanguage": "az",
-        "inDefinedTermSet": dictNames.map((n) => ({ "@type": "DefinedTermSet", "name": n, "author": { "@type": "Person", "name": "Xədicə Heydərova", "alternateName": "Khadija Heydarova", "url": SITE + "/" } })) },
+        "inDefinedTermSet": Array.from(new Set(g.items.map((it) => it.dk))).map((dk) => ({ "@type": "DefinedTermSet", "name": DICTS[dk].title, ...(LD_WHO[dk] || { "author": LD_XH }) })) },
       { "@type": "BreadcrumbList", "itemListElement": crumbs.map((c, k) => ({ "@type": "ListItem", "position": k + 1, "name": c[0], ...(c[1] ? { "item": SITE + c[1] } : { "item": url }) })) }
     ]
   };
