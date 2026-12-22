@@ -174,7 +174,7 @@ const LD_WHO = {
   // Arxaizmlər lüğəti: elmi redaktor N.Məmmədli, contributor – tərtibçilər (X.Heydərova həm də layihənin rəhbəridir)
   a: {
     "editor": { "@type": "Person", "name": "Nadir Məmmədli" },
-    "contributor": [LD_XH].concat(["Teyyub Quliyev", "Reyhan Mədətova", "Aynur Paşayeva", "Vəfa Abdullayeva-Nəbiyeva", "Türkan Əsgərova", "Elnurə Abbasova", "Aynur Mahmud"].map((n) => ({ "@type": "Person", "name": n }))),
+    "contributor": [{ "@type": "Role", "roleName": ["Layihənin rəhbəri", "Tərtibçi"], "contributor": LD_XH }].concat(["Teyyub Quliyev", "Reyhan Mədətova", "Aynur Paşayeva", "Vəfa Abdullayeva-Nəbiyeva", "Türkan Əsgərova", "Elnurə Abbasova", "Aynur Mahmud"].map((n) => ({ "@type": "Person", "name": n }))),
     "copyrightHolder": LD_INST
   }
 };
