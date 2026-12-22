@@ -170,6 +170,12 @@ const LD_WHO = {
     "editor": LD_XH,
     "contributor": ["İsmayıl Məmmədli", "Aydın Ələkbərli", "Nəriman Seyidəliyev", "Bəhruz Abdullayev", "Nigar Ağayeva"].map((n) => ({ "@type": "Person", "name": n })),
     "copyrightHolder": LD_INST
+  },
+  // Arxaizmlər lüğəti: elmi redaktor N.Məmmədli, contributor – tərtibçilər (X.Heydərova həm də layihənin rəhbəridir)
+  a: {
+    "editor": { "@type": "Person", "name": "Nadir Məmmədli" },
+    "contributor": [LD_XH].concat(["Teyyub Quliyev", "Reyhan Mədətova", "Aynur Paşayeva", "Vəfa Abdullayeva-Nəbiyeva", "Türkan Əsgərova", "Elnurə Abbasova", "Aynur Mahmud"].map((n) => ({ "@type": "Person", "name": n }))),
+    "copyrightHolder": LD_INST
   }
 };
 /* ---------- 5. söz səhifələri ---------- */
