@@ -55,8 +55,8 @@ function extractObject(src, marker) {
   return src.slice(start, k + 1);
 }
 const DICTS = new Function("return " + extractObject(indexHtml, "var DICTS="))();
-const ORDER = ["n", "o", "a", "c", "h", "t"].filter((k) => DICTS[k]);
-const DCOL = { n: "#1F4C7A", o: "#9B2C2C", h: "#1F5F55", t: "#8A6418", a: "#5B3F7E", c: "#7A3B2E" };
+const ORDER = ["n", "o", "a", "c", "f", "h", "t"].filter((k) => DICTS[k]);
+const DCOL = { n: "#1F4C7A", o: "#9B2C2C", h: "#1F5F55", t: "#8A6418", a: "#5B3F7E", c: "#7A3B2E", f: "#A33A6B" };
 
 /* ---------- köməkçi funksiyalar ---------- */
 const CYR = { "А": "A", "О": "O", "Е": "E", "а": "a", "о": "o", "е": "e", "С": "C", "с": "c", "Р": "P", "р": "p", "К": "K", "Х": "X", "х": "x", "М": "M", "Т": "T", "Н": "H", "В": "B", "у": "y" };
@@ -244,7 +244,7 @@ letters.forEach((c) => {
 
 /* ---------- 7. sitemap.xml ---------- */
 const today = new Date().toISOString().slice(0, 10);
-const main = ["/", "/nesimi-lugeti/", "/onomastik-lugeti/", "/heyder-aliyev-lugeti/", "/arxaizmler-lugeti/", "/cabbarli-lugeti/", "/leksikoqrafiya-terminleri/", "/monoqrafiya/umumislek/", "/monoqrafiya/qedim/", "/monoqrafiya/omonimler/"]
+const main = ["/", "/nesimi-lugeti/", "/onomastik-lugeti/", "/heyder-aliyev-lugeti/", "/arxaizmler-lugeti/", "/cabbarli-lugeti/", "/musfiq-lugeti/", "/leksikoqrafiya-terminleri/", "/monoqrafiya/umumislek/", "/monoqrafiya/qedim/", "/monoqrafiya/omonimler/"]
   .filter((p) => fs.existsSync(path.join(ROOT, p, "index.html")));
 const all = main.map((p) => SITE + p).concat(urls);
 fs.writeFileSync(path.join(OUT, "sitemap.xml"),
