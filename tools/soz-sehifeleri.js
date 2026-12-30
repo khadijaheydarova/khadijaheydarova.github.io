@@ -100,6 +100,7 @@ for (const dk of ORDER) {
     const file = path.join(ROOT, v.file);
     if (!fs.existsSync(file)) return;
     const data = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (v.more) data.entries = data.entries.concat(JSON.parse(fs.readFileSync(path.join(ROOT, v.more), "utf8")).entries);
     (data.entries || []).forEach((e) => {
       if (!e || !e.h || !e.html) return;
       const first = String(e.h).split(" / ")[0];
